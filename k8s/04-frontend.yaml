@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fitness-frontend
+  namespace: fitness-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fitness-frontend
+  template:
+    metadata:
+      labels:
+        app: fitness-frontend
+    spec:
+      containers:
+      - name: fitness-frontend
+        image: karthikeyabollineni04/fitness-frontend:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fitness-frontend
+  namespace: fitness-app
+spec:
+  selector:
+    app: fitness-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fitness-frontend-external
+  namespace: fitness-app
+spec:
+  type: LoadBalancer
+  selector:
+    app: fitness-frontend
+  ports:
+  - port: 80
+    targetPort: 80
